@@ -1,17 +1,19 @@
 <Solution>
-  <Folder Name="/src/api/">
-    <Project Path="src/api/Kasbi.Foundation.CleanArchitecture.API.csproj" />
-  </Folder>
-  <Folder Name="/src/01.Core/">
+  <Folder Name="/src/" />
+  <Folder Name="/src/1.Core/">
     <Project Path="src/application/Kasbi.Foundation.CleanArchitecture.Application.csproj" />
     <Project Path="src/common/Kasbi.Foundation.CleanArchitecture.Common.csproj" />
     <Project Path="src/contracts/Kasbi.Foundation.CleanArchitecture.Contracts.csproj" />
     <Project Path="src/domain/Kasbi.Foundation.CleanArchitecture.Domain.csproj" />
   </Folder>
-  <Folder Name="/src/infrastructure/data/">
+  <Folder Name="/src/2.Infrastructure/" />
+  <Folder Name="/src/2.Infrastructure/data/">
     <Project Path="src/infrastructure/data/Kasbi.Foundation.CleanArchitecture.Infrastructure.Data.Sql.Read/Kasbi.Foundation.CleanArchitecture.Infrastructure.Data.Sql.Read.csproj" />
     <Project Path="src/infrastructure/data/Kasbi.Foundation.CleanArchitecture.Infrastructure.Data.Sql.Write/Kasbi.Foundation.CleanArchitecture.Infrastructure.Data.Sql.Write.csproj" />
     <Project Path="src/infrastructure/data/Kasbi.Foundation.CleanArchitecture.Infrastructure.Data.Write/Kasbi.Foundation.CleanArchitecture.Infrastructure.Data.Write.csproj" />
+  </Folder>
+  <Folder Name="/src/3.Endpoints/">
+    <Project Path="src/api/Kasbi.Foundation.CleanArchitecture.API.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Kasbi.Foundation.CleanArchitecture.Common.Tests/Kasbi.Foundation.CleanArchitecture.Common.Tests.csproj" />
