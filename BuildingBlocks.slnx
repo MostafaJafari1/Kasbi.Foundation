@@ -1,0 +1,20 @@
+<Solution>
+  <Folder Name="/Extentions/">
+    <Project Path="Extentions/BuildingBlocks.Extentions.Marten/BuildingBlocks.Extentions.Marten.csproj" />
+    <Project Path="Extentions/BuildingBlocks.Extentions.Wolverine/BuildingBlocks.Extentions.Wolverine.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/api/BuildingBlocks.API.csproj" />
+    <Project Path="src/application/BuildingBlocks.Application.csproj" />
+    <Project Path="src/common/BuildingBlocks.Common.csproj" />
+    <Project Path="src/contracts/BuildingBlocks.Contracts/BuildingBlocks.Contracts.csproj" />
+    <Project Path="src/domain/BuildingBlocks.Domain.csproj" />
+    <Project Path="src/infrastructure/data/BuildingBlocks.Infrastructure.Data.Sql.Read/BuildingBlocks.Infrastructure.Data.Sql.Read.csproj" />
+    <Project Path="src/infrastructure/data/BuildingBlocks.Infrastructure.Data.Sql.Write/BuildingBlocks.Infrastructure.Data.Sql.Write.csproj" />
+    <Project Path="src/infrastructure/data/BuildingBlocks.Infrastructure.Data.Write/BuildingBlocks.Infrastructure.Data.Write.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/BuildingBlocks.Common.Tests/BuildingBlocks.Common.Tests.csproj" />
+    <Project Path="tests/BuildingBlocks.Domain.Tests/BuildingBlocks.Domain.Tests.csproj" />
+  </Folder>
+</Solution>
