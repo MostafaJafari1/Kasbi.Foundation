@@ -2,7 +2,14 @@ namespace Kasbi.Foundation.CleanArchitecture.Domain.Exceptions;
 
 public abstract class DomainException : Exception
 {
-    protected DomainException(string message) : base(message)
+    public string Code { get; }
+
+    protected DomainException(string code, string message)
+        : base(message)
     {
+        ArgumentException.ThrowIfNullOrWhiteSpace(code);
+        ArgumentException.ThrowIfNullOrWhiteSpace(message);
+
+        Code = code;
     }
 }
