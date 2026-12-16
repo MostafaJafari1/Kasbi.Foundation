@@ -1,10 +1,20 @@
 <Solution>
-  <Folder Name="/src/">
+  <Folder Name="/src/api/">
     <Project Path="src/api/Kasbi.Foundation.CleanArchitecture.API.csproj" />
+  </Folder>
+  <Folder Name="/src/application/">
     <Project Path="src/application/Kasbi.Foundation.CleanArchitecture.Application.csproj" />
+  </Folder>
+  <Folder Name="/src/common/">
     <Project Path="src/common/Kasbi.Foundation.CleanArchitecture.Common.csproj" />
+  </Folder>
+  <Folder Name="/src/contracts/">
     <Project Path="src/contracts/Kasbi.Foundation.CleanArchitecture.Contracts.csproj" />
+  </Folder>
+  <Folder Name="/src/domain/">
     <Project Path="src/domain/Kasbi.Foundation.CleanArchitecture.Domain.csproj" />
+  </Folder>
+  <Folder Name="/src/infrastructure/data/">
     <Project Path="src/infrastructure/data/Kasbi.Foundation.CleanArchitecture.Infrastructure.Data.Sql.Read/Kasbi.Foundation.CleanArchitecture.Infrastructure.Data.Sql.Read.csproj" />
     <Project Path="src/infrastructure/data/Kasbi.Foundation.CleanArchitecture.Infrastructure.Data.Sql.Write/Kasbi.Foundation.CleanArchitecture.Infrastructure.Data.Sql.Write.csproj" />
     <Project Path="src/infrastructure/data/Kasbi.Foundation.CleanArchitecture.Infrastructure.Data.Write/Kasbi.Foundation.CleanArchitecture.Infrastructure.Data.Write.csproj" />
