@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/Extensions/">
+    <Project Path="Extensions/Kasbi.Foundation.Extensions.Wolverine/Kasbi.Foundation.Extensions.Wolverine.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/api/Kasbi.Foundation.API.csproj" />
+    <Project Path="src/application/Kasbi.Foundation.Application.csproj" />
+    <Project Path="src/common/Kasbi.Foundation.Common.csproj" />
+    <Project Path="src/contracts/Kasbi.Foundation.Contracts.csproj" />
+    <Project Path="src/domain/Kasbi.Foundation.Domain.csproj" />
+    <Project Path="src/infrastructure/data/Kasbi.Foundation.Infrastructure.Data.Sql.Read/Kasbi.Foundation.Infrastructure.Data.Sql.Read.csproj" />
+    <Project Path="src/infrastructure/data/Kasbi.Foundation.Infrastructure.Data.Sql.Write/Kasbi.Foundation.Infrastructure.Data.Sql.Write.csproj" />
+    <Project Path="src/infrastructure/data/Kasbi.Foundation.Infrastructure.Data.Write/Kasbi.Foundation.Infrastructure.Data.Write.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Kasbi.Foundation.Common.Tests/Kasbi.Foundation.Common.Tests.csproj" />
+    <Project Path="tests/Kasbi.Foundation.Domain.Tests/Kasbi.Foundation.Domain.Tests.csproj" />
+  </Folder>
+</Solution>
