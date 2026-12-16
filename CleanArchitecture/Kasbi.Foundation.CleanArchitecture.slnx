@@ -2,16 +2,10 @@
   <Folder Name="/src/api/">
     <Project Path="src/api/Kasbi.Foundation.CleanArchitecture.API.csproj" />
   </Folder>
-  <Folder Name="/src/application/">
+  <Folder Name="/src/01.Core/">
     <Project Path="src/application/Kasbi.Foundation.CleanArchitecture.Application.csproj" />
-  </Folder>
-  <Folder Name="/src/common/">
     <Project Path="src/common/Kasbi.Foundation.CleanArchitecture.Common.csproj" />
-  </Folder>
-  <Folder Name="/src/contracts/">
     <Project Path="src/contracts/Kasbi.Foundation.CleanArchitecture.Contracts.csproj" />
-  </Folder>
-  <Folder Name="/src/domain/">
     <Project Path="src/domain/Kasbi.Foundation.CleanArchitecture.Domain.csproj" />
   </Folder>
   <Folder Name="/src/infrastructure/data/">
