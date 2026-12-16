@@ -1,7 +1,6 @@
 <Solution>
-  <Folder Name="/Extentions/">
-    <Project Path="Extentions/BuildingBlocks.Extentions.Marten/BuildingBlocks.Extentions.Marten.csproj" />
-    <Project Path="Extentions/BuildingBlocks.Extentions.Wolverine/BuildingBlocks.Extentions.Wolverine.csproj" />
+  <Folder Name="/Extensions/">
+    <Project Path="Extensions/BuildingBlocks.Extensions.Wolverine/BuildingBlocks.Extensions.Wolverine.csproj" />
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/api/BuildingBlocks.API.csproj" />
