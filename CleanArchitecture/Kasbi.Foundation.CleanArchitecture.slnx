@@ -1,16 +1,16 @@
 <Solution>
   <Folder Name="/src/">
-    <Project Path="src/api/Kasbi.Foundation.API.csproj" />
-    <Project Path="src/application/Kasbi.Foundation.Application.csproj" />
-    <Project Path="src/common/Kasbi.Foundation.Common.csproj" />
-    <Project Path="src/contracts/Kasbi.Foundation.Contracts.csproj" />
-    <Project Path="src/domain/Kasbi.Foundation.Domain.csproj" />
-    <Project Path="src/infrastructure/data/Kasbi.Foundation.Infrastructure.Data.Sql.Read/Kasbi.Foundation.Infrastructure.Data.Sql.Read.csproj" />
-    <Project Path="src/infrastructure/data/Kasbi.Foundation.Infrastructure.Data.Sql.Write/Kasbi.Foundation.Infrastructure.Data.Sql.Write.csproj" />
-    <Project Path="src/infrastructure/data/Kasbi.Foundation.Infrastructure.Data.Write/Kasbi.Foundation.Infrastructure.Data.Write.csproj" />
+    <Project Path="src/api/Kasbi.Foundation.CleanArchitecture.API.csproj" />
+    <Project Path="src/application/Kasbi.Foundation.CleanArchitecture.Application.csproj" />
+    <Project Path="src/common/Kasbi.Foundation.CleanArchitecture.Common.csproj" />
+    <Project Path="src/contracts/Kasbi.Foundation.CleanArchitecture.Contracts.csproj" />
+    <Project Path="src/domain/Kasbi.Foundation.CleanArchitecture.Domain.csproj" />
+    <Project Path="src/infrastructure/data/Kasbi.Foundation.CleanArchitecture.Infrastructure.Data.Sql.Read/Kasbi.Foundation.CleanArchitecture.Infrastructure.Data.Sql.Read.csproj" />
+    <Project Path="src/infrastructure/data/Kasbi.Foundation.CleanArchitecture.Infrastructure.Data.Sql.Write/Kasbi.Foundation.CleanArchitecture.Infrastructure.Data.Sql.Write.csproj" />
+    <Project Path="src/infrastructure/data/Kasbi.Foundation.CleanArchitecture.Infrastructure.Data.Write/Kasbi.Foundation.CleanArchitecture.Infrastructure.Data.Write.csproj" />
   </Folder>
   <Folder Name="/tests/">
-    <Project Path="tests/Kasbi.Foundation.Common.Tests/Kasbi.Foundation.Common.Tests.csproj" />
-    <Project Path="tests/Kasbi.Foundation.Domain.Tests/Kasbi.Foundation.Domain.Tests.csproj" />
+    <Project Path="tests/Kasbi.Foundation.CleanArchitecture.Common.Tests/Kasbi.Foundation.CleanArchitecture.Common.Tests.csproj" />
+    <Project Path="tests/Kasbi.Foundation.CleanArchitecture.Domain.Tests/Kasbi.Foundation.CleanArchitecture.Domain.Tests.csproj" />
   </Folder>
 </Solution>
