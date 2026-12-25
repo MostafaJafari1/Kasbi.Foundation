@@ -1,3 +1,4 @@
+using Kasbi.Foundation.CleanArchitecture.Contracts.Infrastructure.Data.Write;
 using Kasbi.Foundation.CleanArchitecture.Common;
 using Kasbi.Foundation.Extensions.MediatR.Transactions;
 using global::MediatR;

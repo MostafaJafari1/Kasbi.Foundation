@@ -4,4 +4,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Kasbi.Foundation.CleanArchitecture.Infrastructure.Data.Write/Kasbi.Foundation.CleanArchitecture.Infrastructure.Data.Write.csproj" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.8" />
+  </ItemGroup>
 </Project>

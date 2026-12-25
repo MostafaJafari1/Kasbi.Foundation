@@ -1,3 +1,4 @@
+using Kasbi.Foundation.CleanArchitecture.Contracts.Infrastructure.Data.Write;
 using System.Reflection;
 using FluentValidation;
 using Kasbi.Foundation.Extensions.MediatR.Behaviors;
@@ -25,6 +26,7 @@ public static class DependencyInjection
 
         var distinctAssemblies = assemblies.Distinct().ToArray();
         services.AddLogging();
+        services.TryAddScoped<IDomainEventPublisher, CQRS.Events.MediatRDomainEventPublisher>();
         services.TryAddSingleton(new PerformanceOptions(slowRequestThreshold));
         services.AddValidatorsFromAssemblies(distinctAssemblies, ServiceLifetime.Transient, includeInternalTypes: true);
         services.AddMediatR(configuration => configuration.RegisterServicesFromAssemblies(distinctAssemblies));

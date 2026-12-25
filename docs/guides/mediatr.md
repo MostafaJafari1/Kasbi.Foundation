@@ -81,17 +81,18 @@ flowchart TD
 
 ## تراکنش اختیاری
 
-فقط دستورهایی که نیاز به تراکنش دارند نشانگر `ITransactionalCommand` را پیاده‌سازی می‌کنند. سرویس مصرف‌کننده باید پیاده‌سازی `ICommandTransactionFactory` را بر اساس زیرساخت خود ارائه کند.
+فقط دستورهایی که نیاز به تراکنش دارند نشانگر `ITransactionalCommand` را پیاده‌سازی می‌کنند. کارخانهٔ تراکنش از پروژهٔ Contracts تأمین می‌شود. با ثبت AddFoundationSqlWrite برای EF Core، کارخانهٔ پیش‌فرض ثبت می‌شود. برای زیرساخت اختصاصی می‌توان کارخانه‌ای دیگر ثبت کرد.
 
 </div>
 
 ```csharp
 using Kasbi.Foundation.Extensions.MediatR.Transactions;
+using Kasbi.Foundation.CleanArchitecture.Contracts.Infrastructure.Data.Write;
 
 public sealed record AssignDriver(long TripId, long DriverId)
     : ICommand, ITransactionalCommand;
 
-// SqlCommandTransactionFactory implements ICommandTransactionFactory.
+// Only for custom infrastructure; EF Core registration already provides a factory.
 builder.Services.AddFoundationMediatRTransactions<SqlCommandTransactionFactory>();
 ```
 
@@ -116,6 +117,8 @@ await publisher.PublishDomainEventAsync(domainEvent, cancellationToken);
 این روش انتشار پیام پایدار نیست. برای انتقال پیام بین سرویس‌ها، از زیرساخت پیام‌رسان و الگوهای Inbox و Outbox استفاده شود.
 
 ## ملاحظات مهاجرت
+
+قراردادهای ICommandTransaction و ICommandTransactionFactory از فضای نام افزونهٔ MediatR به Kasbi.Foundation.CleanArchitecture.Contracts.Infrastructure.Data.Write منتقل شده‌اند. فضای نام ITransactionalCommand تغییری نکرده است.
 
 اگر در نسخهٔ قبلی از `ICommand<Unit>` استفاده شده است، به `ICommand` تغییر دهید. پردازشگر `BaseCommandHandler<TCommand, Unit>` نیز باید به `BaseCommandHandler<TCommand>` و خروجی آن به `Task<Result>` تغییر کند. برای دستور دارای خروجی، ساختار عمومی `ICommand<T>` و `Result<T>` به قوت خود باقی است. برای تشخیص تمام دستورها از نشانگر `ICommandBase` استفاده کنید.
 

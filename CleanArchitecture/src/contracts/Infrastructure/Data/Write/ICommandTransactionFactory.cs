@@ -1,4 +1,4 @@
-namespace Kasbi.Foundation.Extensions.MediatR.Transactions;
+namespace Kasbi.Foundation.CleanArchitecture.Contracts.Infrastructure.Data.Write;
 
 public interface ICommandTransactionFactory
 {

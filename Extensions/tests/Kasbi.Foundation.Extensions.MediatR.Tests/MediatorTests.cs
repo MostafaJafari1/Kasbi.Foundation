@@ -1,3 +1,4 @@
+using Kasbi.Foundation.CleanArchitecture.Contracts.Infrastructure.Data.Write;
 using FluentValidation;
 using Kasbi.Foundation.CleanArchitecture.Common;
 using Kasbi.Foundation.CleanArchitecture.Common.Errors;

@@ -9,5 +9,6 @@
     <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.1.1" />
     <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.8" />
     <ProjectReference Include="../../CleanArchitecture/src/application/Kasbi.Foundation.CleanArchitecture.Application.csproj" />
+    <ProjectReference Include="../../CleanArchitecture/src/contracts/Kasbi.Foundation.CleanArchitecture.Contracts.csproj" />
   </ItemGroup>
 </Project>
