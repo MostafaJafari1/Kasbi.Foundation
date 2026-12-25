@@ -5,7 +5,7 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../Kasbi.Foundation.CleanArchitecture.Infrastructure.Data.Write/Kasbi.Foundation.CleanArchitecture.Infrastructure.Data.Write.csproj" />
+    <ProjectReference Include="../../../contracts/Kasbi.Foundation.CleanArchitecture.Contracts.csproj" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.8" />
   </ItemGroup>
 </Project>

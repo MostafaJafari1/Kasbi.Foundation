@@ -2,15 +2,14 @@
 
 # راهنمای زیرساخت داده
 
-سه بستهٔ مستقل برای دسترسی به داده در نظر گرفته شده است.
+دو بستهٔ مستقل برای دسترسی به داده در نظر گرفته شده است.
 
 | بسته | مسئولیت |
 | --- | --- |
-| Data.Write | ثبت و انتشار صریح رویدادهای دامنه، بدون وابستگی به ORM |
 | Data.Sql.Write | عملیات EF Core، تراکنش، Audit و مدیریت تعارض هم‌زمانی |
-| Data.Sql.Read | خواندن داده با Dapper و اتصال مستقل |
+| Data.Sql.Read | ایجاد اتصال مستقل برای خواندن داده |
 
-قراردادهای Repository، Unit of Work، تراکنش و خواندن داده در پروژهٔ Contracts قرار دارند؛ لایهٔ کاربرد به EF Core یا Dapper وابسته نیست. پروژهٔ مصرف‌کننده باید بستهٔ ارائه‌دهندهٔ دیتابیس خود، مانند Microsoft.EntityFrameworkCore.SqlServer، را نصب کند.
+قراردادهای Repository، Unit of Work، تراکنش و خواندن داده در پروژهٔ Contracts قرار دارند؛ لایهٔ کاربرد به EF Core یا Dapper وابسته نیست. پروژهٔ مصرف‌کننده باید بستهٔ ارائه‌دهندهٔ دیتابیس خود، مانند Microsoft.EntityFrameworkCore.SqlServer، و در صورت نیاز Dapper را نصب کند.
 
 ## نمونهٔ پیکربندی
 
@@ -29,7 +28,7 @@ builder.Services.AddFoundationSqlWrite<DispatchDbContext>(
     (_, options) => options.UseSqlServer(writeConnectionString));
 
 builder.Services.AddFoundationCommandRepository<DispatchDbContext, DispatchTrip, long>();
-builder.Services.AddFoundationSqlRead(SqlClientFactory.Instance, readConnectionString, 30);
+builder.Services.AddFoundationSqlRead(SqlClientFactory.Instance, readConnectionString);
 builder.Services.AddFoundationMediatR(typeof(AssignDriverHandler).Assembly);
 ```
 
@@ -82,36 +81,30 @@ return Result.Success();
 
 ## رویدادهای دامنه
 
-جمع‌آوری رویدادها از ChangeTracker صریح است. برای پیاده‌سازی Outbox، رویدادها را قبل از ذخیره دریافت کرده و رکوردهای Outbox را **در همان DbContext و تراکنش** اضافه کنید. فقط پس از Commit موفق، دستهٔ رویدادها را تأیید کنید. اگر در این فاصله رویداد جدیدی اضافه شود، عملیات تأیید متوقف می‌شود تا رویدادی از دست نرود.
-
-</div>
-
-```csharp
-var batch = collector.Capture();
-// Add durable outbox records to the same context using batch.Events.
-await transaction.CommitAsync(cancellationToken);
-batch.Acknowledge();
-```
-
-<div dir="rtl" align="right">
-
-این نمونه برای مدیریت صریح تراکنش است. پردازشگر داخل TransactionBehavior نباید تراکنش مستقلی باز کند یا قبل از Commit نهایی رویدادها را پاک کند. برای پردازش درون‌پردازه، DomainEventDispatcher را با انتشاردهندهٔ ثبت‌شده در DI به‌صورت Scoped ثبت کنید. انتشار درون‌پردازه تضمین تحویل پایدار ندارد و ممکن است بخشی از پردازش موفق و بخش دیگر ناموفق باشد. این بسته پیاده‌سازی Inbox، Outbox یا RabbitMQ نیست.
+زیرساخت داده رویدادهای دامنه را به‌صورت خودکار منتشر یا پاک نمی‌کند. سیاست انتشار در سرویس مصرف‌کننده یا افزونهٔ پیام‌رسان مشخص می‌شود. برای پردازش درون‌پردازه می‌توان از امکانات افزونهٔ MediatR استفاده کرد. برای انتقال پایدار پیام بین سرویس‌ها، پیاده‌سازی Outbox و Inbox لازم است.
 
 ## خواندن داده
 
-خواندن داده با اتصال کوتاه‌عمر و پارامترهای SQL انجام می‌شود. نتیجه قبل از آزادشدن اتصال در حافظه بارگذاری می‌شود.
+کارخانهٔ اتصال مسئول ایجاد و باز کردن اتصال است. سرویس مصرف‌کننده مستقیماً از Dapper یا ADO.NET استفاده می‌کند و مسئول آزادسازی اتصال، پارامترها و زمان انتظار کوئری است.
 
 </div>
 
 ```csharp
-var offers = await queries.QueryAsync<OfferDto>(
-    "SELECT Id, DriverId FROM Offers WHERE TripId = @TripId",
-    new { TripId = tripId },
-    cancellationToken);
+using Dapper;
+
+await using var connection =
+    await connectionFactory.OpenConnectionAsync(cancellationToken);
+
+var offers = await connection.QueryAsync<OfferDto>(
+    new CommandDefinition(
+        "SELECT Id, DriverId FROM Offers WHERE TripId = @TripId",
+        new { TripId = tripId },
+        commandTimeout: 30,
+        cancellationToken: cancellationToken));
 ```
 
 <div dir="rtl" align="right">
 
-برای کنترل واقعی دسترسی، از کاربر پایگاه داده با مجوز فقط خواندن استفاده کنید. کلاس QueryExecutor اعتبارسنج دستور SQL یا محدودکنندهٔ دسترسی نیست. برای صفحات بزرگ از Pagination استفاده کنید و SQL را با دادهٔ ورودی کاربر به‌صورت رشته‌ای ترکیب نکنید.
+برای کنترل واقعی دسترسی، از کاربر پایگاه داده با مجوز فقط خواندن استفاده کنید. کارخانهٔ اتصال محدودکنندهٔ دسترسی نیست. برای صفحات بزرگ از Pagination استفاده کنید و SQL را با دادهٔ ورودی کاربر به‌صورت رشته‌ای ترکیب نکنید.
 
 </div>

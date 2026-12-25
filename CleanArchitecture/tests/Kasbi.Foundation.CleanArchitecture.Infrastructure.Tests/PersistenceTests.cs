@@ -90,23 +90,17 @@ public sealed class PersistenceTests
     }
 
     [Fact]
-    public async Task Domain_events_are_retained_until_explicit_acknowledgement()
+    public async Task Saving_changes_does_not_clear_domain_events()
     {
         await using var connection = await OpenDatabaseAsync();
         await using var context = CreateContext(connection);
         var trip = new Trip(4, "original");
         context.Trips.Add(trip);
         trip.Rename("first");
-        var collector = new EfDomainEventCollector<TestContext>(context);
-        var batch = collector.Capture();
-        Assert.Single(batch.Events);
-        trip.Rename("second");
-        Assert.Throws<InvalidOperationException>(batch.Acknowledge);
-        Assert.Equal(2, trip.DomainEvents.Count);
-        var latest = collector.Capture();
+
         await context.SaveChangesAsync();
-        latest.Acknowledge();
-        Assert.Empty(trip.DomainEvents);
+
+        Assert.Single(trip.DomainEvents);
     }
 
     [Fact]

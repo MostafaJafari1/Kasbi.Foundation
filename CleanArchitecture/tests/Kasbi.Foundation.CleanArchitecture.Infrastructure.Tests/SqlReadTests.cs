@@ -1,3 +1,4 @@
+using System.Data;
 using Kasbi.Foundation.CleanArchitecture.Infrastructure.Data.Sql.Read;
 using Microsoft.Data.Sqlite;
 using Xunit;
@@ -7,25 +8,38 @@ namespace Kasbi.Foundation.CleanArchitecture.Infrastructure.Tests;
 public sealed class SqlReadTests
 {
     [Fact]
-    public async Task Query_executor_buffers_parameterized_results()
+    public async Task Connection_factory_creates_independent_open_connections()
     {
         var connectionString = $"Data Source={Guid.NewGuid():N};Mode=Memory;Cache=Shared;Pooling=False";
-        await using var keeper = new SqliteConnection(connectionString);
-        await keeper.OpenAsync();
-        await using var command = keeper.CreateCommand();
+        var factory = new SqlConnectionFactory(SqliteFactory.Instance, connectionString);
+
+        await using var first = await factory.OpenConnectionAsync();
+        await using var second = await factory.OpenConnectionAsync();
+        Assert.NotSame(first, second);
+        Assert.Equal(ConnectionState.Open, first.State);
+        Assert.Equal(ConnectionState.Open, second.State);
+
+        await using var command = first.CreateCommand();
         command.CommandText = "CREATE TABLE Trips (Id INTEGER); INSERT INTO Trips VALUES (1), (2);";
         await command.ExecuteNonQueryAsync();
 
-        var executor = new SqlQueryExecutor(new SqlConnectionFactory(SqliteFactory.Instance, connectionString));
-        var ids = await executor.QueryAsync<long>(
-            "SELECT Id FROM Trips WHERE Id >= @Min ORDER BY Id", new { Min = 2 });
-        Assert.Equal(new long[] { 2 }, ids);
-        var missing = await executor.QuerySingleOrDefaultAsync<long?>(
-            "SELECT Id FROM Trips WHERE Id = @Id", new { Id = 3 });
-        Assert.Null(missing);
+        await using var query = second.CreateCommand();
+        query.CommandText = "SELECT COUNT(*) FROM Trips WHERE Id >= @Min";
+        var parameter = query.CreateParameter();
+        parameter.ParameterName = "@Min";
+        parameter.Value = 2;
+        query.Parameters.Add(parameter);
+        Assert.Equal(1L, await query.ExecuteScalarAsync());
+    }
+
+    [Fact]
+    public async Task Connection_factory_honors_cancellation()
+    {
+        var factory = new SqlConnectionFactory(SqliteFactory.Instance, "Data Source=:memory:");
         using var cancellation = new CancellationTokenSource();
         cancellation.Cancel();
+
         await Assert.ThrowsAnyAsync<OperationCanceledException>(
-            () => executor.QueryAsync<long>("SELECT Id FROM Trips", cancellationToken: cancellation.Token));
+            () => factory.OpenConnectionAsync(cancellation.Token));
     }
 }

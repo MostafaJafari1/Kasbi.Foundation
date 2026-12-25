@@ -10,7 +10,6 @@
   <Folder Name="/src/2.Infrastructure/data/">
     <Project Path="src/infrastructure/data/Kasbi.Foundation.CleanArchitecture.Infrastructure.Data.Sql.Read/Kasbi.Foundation.CleanArchitecture.Infrastructure.Data.Sql.Read.csproj" />
     <Project Path="src/infrastructure/data/Kasbi.Foundation.CleanArchitecture.Infrastructure.Data.Sql.Write/Kasbi.Foundation.CleanArchitecture.Infrastructure.Data.Sql.Write.csproj" />
-    <Project Path="src/infrastructure/data/Kasbi.Foundation.CleanArchitecture.Infrastructure.Data.Write/Kasbi.Foundation.CleanArchitecture.Infrastructure.Data.Write.csproj" />
   </Folder>
   <Folder Name="/src/3.Endpoints/">
     <Project Path="src/api/Kasbi.Foundation.CleanArchitecture.API.csproj" />

@@ -24,7 +24,6 @@ public static class DependencyInjection
         services.TryAddScoped<EfUnitOfWork<TContext>>();
         services.TryAddScoped<IUnitOfWork>(provider => provider.GetRequiredService<EfUnitOfWork<TContext>>());
         services.TryAddScoped<ICommandTransactionFactory, EfCommandTransactionFactory<TContext>>();
-        services.TryAddScoped<EfDomainEventCollector<TContext>>();
         return services;
     }
 
