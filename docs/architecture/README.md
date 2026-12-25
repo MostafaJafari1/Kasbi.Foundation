@@ -16,7 +16,7 @@
 
 ## تنظیمات مشترک ساخت و نسخهٔ بسته‌ها
 
-تمام پروژه‌های معماری کلین، افزونه‌ها و تست‌ها از نسخهٔ .NET 11 استفاده می‌کنند. تنظیمات مشترک Framework و Nullable در فایل [Directory.Build.props](../../Directory.Build.props) قرار دارند. نسخه‌های بسته‌های NuGet در فایل [Directory.Packages.props](../../Directory.Packages.props) به‌صورت متمرکز مدیریت می‌شوند. برای ارتقای بسته‌های خانوادهٔ EF Core و Microsoft.Extensions کافی است مقدار MicrosoftStackVersion را تغییر دهید.
+تمام پروژه‌های معماری کلین، افزونه‌ها و تست‌ها از نسخهٔ .NET 11 استفاده می‌کنند. تنظیمات مشترک Framework و Nullable در فایل [Directory.Build.props](../../Directory.Build.props) قرار دارند. نسخه‌های بسته‌های NuGet در فایل [Directory.Packages.props](../../Directory.Packages.props) به‌صورت متمرکز مدیریت می‌شوند. برای ارتقای بسته‌های خانوادهٔ EF Core و بسته‌های صریح Microsoft.Extensions کافی است مقدار MicrosoftStackVersion را تغییر دهید. کتابخانه‌های Logging.Abstractions و DependencyInjection.Abstractions با هدف net11.0 از Shared Framework تأمین می‌شوند و نباید به‌صورت بستهٔ NuGet مستقل ثبت شوند.
 
 نسخهٔ پایهٔ SDK در فایل [global.json](../../global.json) برابر 11.0.100 است. نسخه‌های پایدار جدیدتر در خانوادهٔ 11.0 مجاز هستند. برای ساخت و تست کل مخزن، از دستورهای زیر در ریشهٔ مخزن استفاده کنید.
 
