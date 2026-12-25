@@ -1,0 +1,30 @@
+<Solution>
+  <Folder Name="/CleanArchitecture/src/" />
+  <Folder Name="/CleanArchitecture/src/1.Core/">
+    <Project Path="CleanArchitecture/src/application/Kasbi.Foundation.CleanArchitecture.Application.csproj" />
+    <Project Path="CleanArchitecture/src/common/Kasbi.Foundation.CleanArchitecture.Common.csproj" />
+    <Project Path="CleanArchitecture/src/contracts/Kasbi.Foundation.CleanArchitecture.Contracts.csproj" />
+    <Project Path="CleanArchitecture/src/domain/Kasbi.Foundation.CleanArchitecture.Domain.csproj" />
+  </Folder>
+  <Folder Name="/CleanArchitecture/src/2.Infrastructure/" />
+  <Folder Name="/CleanArchitecture/src/2.Infrastructure/data/">
+    <Project Path="CleanArchitecture/src/infrastructure/data/Kasbi.Foundation.CleanArchitecture.Infrastructure.Data.Sql.Read/Kasbi.Foundation.CleanArchitecture.Infrastructure.Data.Sql.Read.csproj" />
+    <Project Path="CleanArchitecture/src/infrastructure/data/Kasbi.Foundation.CleanArchitecture.Infrastructure.Data.Sql.Write/Kasbi.Foundation.CleanArchitecture.Infrastructure.Data.Sql.Write.csproj" />
+    <Project Path="CleanArchitecture/src/infrastructure/data/Kasbi.Foundation.CleanArchitecture.Infrastructure.Data.Write/Kasbi.Foundation.CleanArchitecture.Infrastructure.Data.Write.csproj" />
+  </Folder>
+  <Folder Name="/CleanArchitecture/src/3.Endpoints/">
+    <Project Path="CleanArchitecture/src/api/Kasbi.Foundation.CleanArchitecture.API.csproj" />
+  </Folder>
+  <Folder Name="/CleanArchitecture/tests/">
+    <Project Path="CleanArchitecture/tests/Kasbi.Foundation.CleanArchitecture.Common.Tests/Kasbi.Foundation.CleanArchitecture.Common.Tests.csproj" />
+    <Project Path="CleanArchitecture/tests/Kasbi.Foundation.CleanArchitecture.Domain.Tests/Kasbi.Foundation.CleanArchitecture.Domain.Tests.csproj" />
+    <Project Path="CleanArchitecture/tests/Kasbi.Foundation.CleanArchitecture.Application.Tests/Kasbi.Foundation.CleanArchitecture.Application.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Extensions/">
+    <Project Path="Extensions/Kasbi.Foundation.Extensions.MediatR/Kasbi.Foundation.Extensions.MediatR.csproj" />
+    <Project Path="Extensions/Kasbi.Foundation.Extensions.Wolverine/Kasbi.Foundation.Extensions.Wolverine.csproj" />
+  </Folder>
+  <Folder Name="/Extensions/tests/">
+    <Project Path="Extensions/tests/Kasbi.Foundation.Extensions.MediatR.Tests/Kasbi.Foundation.Extensions.MediatR.Tests.csproj" />
+  </Folder>
+</Solution>
