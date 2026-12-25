@@ -75,4 +75,44 @@ public sealed class ResultTests
         Assert.Equal(ErrorType.Forbidden, Error.Forbidden("Access.Forbidden", "Forbidden").Type);
         Assert.Equal(ErrorType.Unauthorized, Error.Unauthorized("Access.Unauthorized", "Unauthorized").Type);
     }
+
+    [Fact]
+    public void NonGenericResult_ContainsNoValueAndPreservesFailure()
+    {
+        var success = Result.Success();
+        var error = Error.Conflict("Trip.Conflict", "Trip conflict.");
+        Result failure = error;
+
+        Assert.True(success.IsSuccess);
+        Assert.Empty(success.Errors);
+        Assert.Equal(Error.None, success.Error);
+        Assert.True(failure.IsFailure);
+        Assert.Equal(error, failure.Error);
+        Assert.Throws<ArgumentException>(() => Result.Failure(Error.None));
+        Assert.Throws<ArgumentException>(() => Result.Failure(Array.Empty<Error>()));
+    }
+
+    [Fact]
+    public void GenericResult_CanBeUsedAsNonGenericResult()
+    {
+        Result<int> typed = 42;
+        Result result = typed;
+
+        Assert.True(result.IsSuccess);
+        Assert.Empty(result.Errors);
+        Assert.Equal(42, typed.Value);
+    }
+
+    [Fact]
+    public void ResultFactory_CreatesTheCorrectResultType()
+    {
+        var error = Error.Validation("Trip.Invalid", "Invalid trip.");
+
+        Assert.Equal(error, Failure<Result>(error).Error);
+        Assert.Equal(error, Failure<Result<int>>(error).Error);
+    }
+
+    private static TResponse Failure<TResponse>(Error error)
+        where TResponse : Result, IResultFactory<TResponse>
+        => TResponse.CreateFailure(new[] { error });
 }

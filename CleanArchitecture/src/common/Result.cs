@@ -1,58 +1,60 @@
-using Error = Kasbi.Foundation.CleanArchitecture.Common.Errors.Error;
+using Kasbi.Foundation.CleanArchitecture.Common.Errors;
+using ResultError = Kasbi.Foundation.CleanArchitecture.Common.Errors.Error;
 
 namespace Kasbi.Foundation.CleanArchitecture.Common;
 
-public sealed class Result<T>
+public class Result : IResultFactory<Result>
 {
-    private static readonly Error NoError = global::Kasbi.Foundation.CleanArchitecture.Common.Errors.Error.None;
-    private readonly T? _value;
-
-    private Result(T? value, bool isSuccess, IReadOnlyList<Error> errors)
+    private protected Result(bool isSuccess, IReadOnlyList<Error> errors)
     {
-        _value = value;
+        ArgumentNullException.ThrowIfNull(errors);
+
+        var snapshot = errors.ToArray();
+
+        if (isSuccess)
+        {
+            if (snapshot.Length != 0)
+                throw new ArgumentException("A successful result cannot contain errors.", nameof(errors));
+
+            Errors = Array.Empty<Error>();
+        }
+        else
+        {
+            if (snapshot.Length == 0 || snapshot.Any(error => error is null || error == ResultError.None))
+                throw new ArgumentException("A failed result must contain at least one valid error.", nameof(errors));
+
+            Errors = Array.AsReadOnly(snapshot);
+        }
+
         IsSuccess = isSuccess;
-        Errors = errors;
     }
 
     public bool IsSuccess { get; }
 
     public bool IsFailure => !IsSuccess;
 
-    public T Value => IsSuccess
-        ? _value!
-        : throw new InvalidOperationException("A failed result does not have a value.");
-
-    public Error Error => IsSuccess ? NoError : Errors[0];
+    public Error Error => IsSuccess ? ResultError.None : Errors[0];
 
     public IReadOnlyList<Error> Errors { get; }
 
-    public static Result<T> Success(T value)
-        => new(value, true, Array.Empty<Error>());
+    public static Result Success()
+        => new(true, Array.Empty<Error>());
 
-    public static Result<T> Failure(Error error)
+    public static Result Failure(Error error)
     {
         ArgumentNullException.ThrowIfNull(error);
         return Failure(new[] { error });
     }
 
-    public static Result<T> Failure(IReadOnlyList<Error> errors)
-    {
-        ArgumentNullException.ThrowIfNull(errors);
+    public static Result Failure(IReadOnlyList<Error> errors)
+        => new(false, errors);
 
-        var snapshot = errors.ToArray();
+    static Result IResultFactory<Result>.CreateFailure(IReadOnlyList<Error> errors)
+        => Failure(errors);
 
-        if (snapshot.Length == 0 || snapshot.Any(error => error is null || error == NoError))
-            throw new ArgumentException("A failed result must contain at least one valid error.", nameof(errors));
-
-        return new(default, false, Array.AsReadOnly(snapshot));
-    }
-
-    public static implicit operator Result<T>(T value)
-        => Success(value);
-
-    public static implicit operator Result<T>(Error error)
+    public static implicit operator Result(Error error)
         => Failure(error);
 
-    public static implicit operator Result<T>(List<Error> errors)
+    public static implicit operator Result(List<Error> errors)
         => Failure(errors);
 }

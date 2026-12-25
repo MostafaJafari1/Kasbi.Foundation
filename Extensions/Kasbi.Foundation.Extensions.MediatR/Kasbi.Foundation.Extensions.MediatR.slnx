@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Kasbi.Foundation.Extensions.MediatR.csproj" />
+  <Folder Name="/tests/">
+    <Project Path="../tests/Kasbi.Foundation.Extensions.MediatR.Tests/Kasbi.Foundation.Extensions.MediatR.Tests.csproj" />
+  </Folder>
+</Solution>

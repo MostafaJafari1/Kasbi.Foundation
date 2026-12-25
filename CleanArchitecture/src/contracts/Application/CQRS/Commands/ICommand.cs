@@ -1,5 +1,7 @@
 namespace Kasbi.Foundation.CleanArchitecture.Contracts.Application.CQRS.Commands;
 
-public interface ICommand { }
+public interface ICommandBase { }
 
-public interface ICommand<TResult> : ICommand { }
+public interface ICommand : ICommandBase { }
+
+public interface ICommand<TResult> : ICommandBase { }

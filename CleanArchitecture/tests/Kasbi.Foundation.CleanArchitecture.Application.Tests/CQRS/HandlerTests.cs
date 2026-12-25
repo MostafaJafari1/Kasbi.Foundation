@@ -1,4 +1,3 @@
-using Kasbi.Foundation.CleanArchitecture.Application.Common;
 using Kasbi.Foundation.CleanArchitecture.Application.CQRS.Commands;
 using Kasbi.Foundation.CleanArchitecture.Application.CQRS.Events;
 using Kasbi.Foundation.CleanArchitecture.Application.CQRS.Queries;
@@ -26,18 +25,18 @@ public sealed class HandlerTests
         {
             Assert.Same(command, message);
             Assert.Equal(cts.Token, token);
-            return Task.FromResult(Result<Unit>.Success(Unit.Value));
+            return Task.FromResult(Result.Success());
         });
 
         var result = await handler.Handle(command, cts.Token);
 
         Assert.True(result.IsSuccess);
-        Assert.Same(Unit.Value, result.Value);
-        Assert.Contains(logger.Entries, x => x.Message.StartsWith("Completed Command"));
+        Assert.Empty(result.Errors);
+        Assert.Empty(logger.Entries);
     }
 
     [Fact]
-    public async Task Query_FailureIsNotLoggedAsSuccess()
+    public async Task Query_PreservesBusinessFailure()
     {
         var logger = new RecordingLogger();
         var error = Error.NotFound("Trip.NotFound", "Private error message");
@@ -47,8 +46,8 @@ public sealed class HandlerTests
         var result = await handler.HandleAsync(new SampleQuery(), CancellationToken.None);
 
         Assert.Equal(error, result.Error);
-        Assert.Contains(logger.Entries, x => x.Level == LogLevel.Information && x.Message.Contains(error.Code));
-        Assert.DoesNotContain(logger.Entries, x => x.Message.StartsWith("Completed") || x.Message.Contains(error.Message));
+        Assert.True(result.IsFailure);
+        Assert.Empty(logger.Entries);
     }
 
     [Fact]
@@ -124,11 +123,11 @@ public sealed class HandlerTests
     public async Task Command_NullResultIsAnUnexpectedError()
     {
         var logger = new RecordingLogger();
-        var handler = new CommandHandler(logger, (_, _) => Task.FromResult<Result<Unit>>(null!));
+        var handler = new CommandHandler(logger, (_, _) => Task.FromResult<Result>(null!));
 
         await Assert.ThrowsAsync<InvalidOperationException>(() => handler.Handle(new SampleCommand(), CancellationToken.None));
 
-        Assert.Contains(logger.Entries, x => x.Level == LogLevel.Error);
+        Assert.Empty(logger.Entries);
     }
 
     [Fact]
@@ -143,15 +142,15 @@ public sealed class HandlerTests
         Assert.Throws<ArgumentNullException>(() => new AggregateNotFoundException(typeof(SampleCommand), null!));
     }
 
-    private sealed record SampleCommand : ICommand<Unit>;
+    private sealed record SampleCommand : ICommand;
     private sealed record SampleQuery : IQuery<int>;
     private sealed record SampleDomainEvent(Guid EventId, DateTimeOffset OccurredAt) : IDomainEvent;
     private sealed record SampleIntegrationEvent(Guid EventId, DateTimeOffset OccurredAt) : IIntegrationEvent;
 
-    private sealed class CommandHandler(ILogger logger, Func<SampleCommand, CancellationToken, Task<Result<Unit>>> execute)
-        : BaseCommandHandler<SampleCommand, Unit>(logger)
+    private sealed class CommandHandler(ILogger logger, Func<SampleCommand, CancellationToken, Task<Result>> execute)
+        : BaseCommandHandler<SampleCommand>(logger)
     {
-        protected override Task<Result<Unit>> HandleAsync(SampleCommand command, CancellationToken cancellationToken)
+        protected override Task<Result> HandleAsync(SampleCommand command, CancellationToken cancellationToken)
             => execute(command, cancellationToken);
     }
 

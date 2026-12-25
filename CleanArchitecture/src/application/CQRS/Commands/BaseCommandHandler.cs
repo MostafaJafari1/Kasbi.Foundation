@@ -20,10 +20,32 @@ public abstract class BaseCommandHandler<TCommand, TResult> : ICommandHandler<TC
         ArgumentNullException.ThrowIfNull(command);
 
         return HandlerExecution.ExecuteRequestAsync(
-            Logger, "Command", typeof(TCommand).Name,
             () => HandleAsync(command, cancellationToken), cancellationToken);
     }
 
     protected abstract Task<Result<TResult>> HandleAsync(
+        TCommand command, CancellationToken cancellationToken);
+}
+
+public abstract class BaseCommandHandler<TCommand> : ICommandHandler<TCommand>
+    where TCommand : ICommand
+{
+    protected readonly ILogger Logger;
+
+    protected BaseCommandHandler(ILogger logger)
+    {
+        ArgumentNullException.ThrowIfNull(logger);
+        Logger = logger;
+    }
+
+    public Task<Result> Handle(TCommand command, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(command);
+
+        return HandlerExecution.ExecuteRequestAsync(
+            () => HandleAsync(command, cancellationToken), cancellationToken);
+    }
+
+    protected abstract Task<Result> HandleAsync(
         TCommand command, CancellationToken cancellationToken);
 }

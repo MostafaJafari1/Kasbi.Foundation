@@ -7,3 +7,8 @@ public interface ICommandHandler<in TCommand, TResult>
 {
     Task<Result<TResult>> Handle(TCommand command, CancellationToken cancellationToken);
 }
+
+public interface ICommandHandler<in TCommand> where TCommand : ICommand
+{
+    Task<Result> Handle(TCommand command, CancellationToken cancellationToken);
+}

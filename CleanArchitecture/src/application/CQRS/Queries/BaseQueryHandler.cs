@@ -20,7 +20,6 @@ public abstract class BaseQueryHandler<TQuery, TResult> : IQueryHandler<TQuery, 
         ArgumentNullException.ThrowIfNull(query);
 
         return HandlerExecution.ExecuteRequestAsync(
-            Logger, "Query", typeof(TQuery).Name,
             () => HandleAsync(query, cancellationToken), cancellationToken);
     }
 
