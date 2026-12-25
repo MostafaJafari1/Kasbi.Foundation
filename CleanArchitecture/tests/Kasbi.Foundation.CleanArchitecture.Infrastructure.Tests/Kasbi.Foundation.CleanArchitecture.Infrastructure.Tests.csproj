@@ -1,16 +1,13 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
     <IsTestProject>true</IsTestProject>
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
-    <PackageReference Include="xunit" Version="2.9.3" />
-    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" PrivateAssets="all" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.8" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
     <ProjectReference Include="../../src/infrastructure/data/Kasbi.Foundation.CleanArchitecture.Infrastructure.Data.Sql.Read/Kasbi.Foundation.CleanArchitecture.Infrastructure.Data.Sql.Read.csproj" />
     <ProjectReference Include="../../src/infrastructure/data/Kasbi.Foundation.CleanArchitecture.Infrastructure.Data.Sql.Write/Kasbi.Foundation.CleanArchitecture.Infrastructure.Data.Sql.Write.csproj" />
   </ItemGroup>

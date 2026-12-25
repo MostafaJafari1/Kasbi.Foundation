@@ -14,6 +14,24 @@
 
 برای توسعه و اجرای یکجای تست‌های همهٔ پروژه‌ها، فایل [راهکار سراسری](../../Kasbi.Foundation.slnx) را از ریشهٔ مخزن باز کنید. راهکارهای مستقل معماری کلین و افزونهٔ MediatR نیز همچنان قابل استفاده هستند.
 
+## تنظیمات مشترک ساخت و نسخهٔ بسته‌ها
+
+تمام پروژه‌های معماری کلین، افزونه‌ها و تست‌ها از نسخهٔ .NET 11 استفاده می‌کنند. تنظیمات مشترک Framework و Nullable در فایل [Directory.Build.props](../../Directory.Build.props) قرار دارند. نسخه‌های بسته‌های NuGet در فایل [Directory.Packages.props](../../Directory.Packages.props) به‌صورت متمرکز مدیریت می‌شوند. برای ارتقای بسته‌های خانوادهٔ EF Core و Microsoft.Extensions کافی است مقدار MicrosoftStackVersion را تغییر دهید.
+
+نسخهٔ پایهٔ SDK در فایل [global.json](../../global.json) برابر 11.0.101 است. نسخه‌های پایدار جدیدتر در خانوادهٔ 11.0 مجاز هستند. برای ساخت و تست کل مخزن، از دستورهای زیر در ریشهٔ مخزن استفاده کنید.
+
+</div>
+
+```bash
+dotnet restore Kasbi.Foundation.slnx
+dotnet build Kasbi.Foundation.slnx --no-restore
+dotnet test Kasbi.Foundation.slnx --no-build
+```
+
+<div dir="rtl" align="right">
+
+بسته‌های تولیدشده با هدف net11.0 برای مصرف مستقیم در پروژه‌های net10.0 سازگار نیستند. سرویس‌های مصرف‌کننده باید به نسخهٔ مناسب .NET ارتقا پیدا کنند.
+
 ## وابستگی‌های لایهٔ کاربرد
 
 </div>
