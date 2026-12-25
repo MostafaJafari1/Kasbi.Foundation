@@ -18,5 +18,6 @@
   <Folder Name="/tests/">
     <Project Path="tests/Kasbi.Foundation.CleanArchitecture.Common.Tests/Kasbi.Foundation.CleanArchitecture.Common.Tests.csproj" />
     <Project Path="tests/Kasbi.Foundation.CleanArchitecture.Domain.Tests/Kasbi.Foundation.CleanArchitecture.Domain.Tests.csproj" />
+    <Project Path="tests/Kasbi.Foundation.CleanArchitecture.Application.Tests/Kasbi.Foundation.CleanArchitecture.Application.Tests.csproj" />
   </Folder>
 </Solution>

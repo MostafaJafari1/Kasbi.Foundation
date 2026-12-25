@@ -4,4 +4,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../common/Kasbi.Foundation.CleanArchitecture.Common.csproj" />
+    <ProjectReference Include="../domain/Kasbi.Foundation.CleanArchitecture.Domain.csproj" />
+  </ItemGroup>
 </Project>

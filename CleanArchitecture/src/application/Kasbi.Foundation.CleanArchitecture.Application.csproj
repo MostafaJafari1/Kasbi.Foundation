@@ -4,4 +4,10 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../common/Kasbi.Foundation.CleanArchitecture.Common.csproj" />
+    <ProjectReference Include="../contracts/Kasbi.Foundation.CleanArchitecture.Contracts.csproj" />
+    <ProjectReference Include="../domain/Kasbi.Foundation.CleanArchitecture.Domain.csproj" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.8" />
+  </ItemGroup>
 </Project>

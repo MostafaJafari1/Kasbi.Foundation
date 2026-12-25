@@ -11,9 +11,17 @@ public sealed class AggregateNotFoundException : Exception
     public AggregateNotFoundException(
         Type aggregateType,
         object aggregateId)
-        : base($"{aggregateType.Name} with ID '{aggregateId}' was not found.")
+        : base(CreateMessage(aggregateType, aggregateId))
     {
         AggregateType = aggregateType;
         AggregateId = aggregateId;
+    }
+
+    private static string CreateMessage(Type aggregateType, object aggregateId)
+    {
+        ArgumentNullException.ThrowIfNull(aggregateType);
+        ArgumentNullException.ThrowIfNull(aggregateId);
+
+        return $"{aggregateType.Name} with ID '{aggregateId}' was not found.";
     }
 }

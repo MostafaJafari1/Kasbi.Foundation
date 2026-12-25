@@ -1,0 +1,9 @@
+using Kasbi.Foundation.CleanArchitecture.Common;
+
+namespace Kasbi.Foundation.CleanArchitecture.Contracts.Application.CQRS.Commands;
+
+public interface ICommandHandler<in TCommand, TResult>
+    where TCommand : ICommand<TResult>
+{
+    Task<Result<TResult>> Handle(TCommand command, CancellationToken cancellationToken);
+}
