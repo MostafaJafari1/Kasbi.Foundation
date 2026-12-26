@@ -22,6 +22,7 @@
 | 0004 | [طراحی قرارداد Domain Event](clean-architecture/domain/0004-domain-event-design.md) | پیشنهادی | 2026-12-16 | CleanArchitecture / Domain |
 | 0005 | [طراحی Aggregate Root](clean-architecture/domain/0005-aggregate-root-design.md) | پیشنهادی | 2026-12-16 | CleanArchitecture / Domain |
 | 0006 | [طراحی Enumeration](clean-architecture/domain/0006-enumeration-pattern.md) | پیشنهادی | 2026-12-16 | CleanArchitecture / Domain |
+| 0007 | [الگوی Result و تبدیل‌های ضمنی](clean-architecture/common/0007-result-pattern.md) | پیشنهادی | 2026-12-26 | CleanArchitecture / Common |
 
 وضعیت‌های قابل استفاده عبارت‌اند از پیشنهادی (Proposed)، پذیرفته‌شده (Accepted)، ردشده (Rejected) و جایگزین‌شده (Superseded).
 
